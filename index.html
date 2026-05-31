@@ -1,0 +1,289 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Frank+Ruhl+Libre:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#B8952A;--gold-light:#F0E4B8;--gold-mid:#D4B55A;
+--dark:#1A1612;--dark2:#2C2520;--dark3:#3D3530;
+--cream:#FAF6EE;--cream2:#F0E8D8;
+--text:#1A1612;--text2:#5C4D3A;--text3:#8C7A62;
+}
+body{background:transparent;font-family:'Heebo',sans-serif;color:var(--text);direction:rtl}
+
+.page{
+  background:var(--cream);
+  max-width:780px;
+  margin:0 auto;
+  position:relative;
+  overflow:hidden;
+}
+
+.top-bar{
+  background:var(--dark);
+  padding:20px 36px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.top-bar-title{
+  font-family:'Frank Ruhl Libre',serif;
+  color:var(--gold-mid);
+  font-size:32px;
+  font-weight:700;
+  letter-spacing:1px;
+  line-height:1;
+}
+.top-bar-sub{
+  color:rgba(255,255,255,0.65);
+  font-size:13px;
+  font-weight:300;
+  margin-top:4px;
+  letter-spacing:0.5px;
+}
+.badge{
+  background:var(--gold);
+  color:var(--dark);
+  font-size:11px;
+  font-weight:700;
+  padding:6px 14px;
+  border-radius:2px;
+  letter-spacing:1px;
+  white-space:nowrap;
+  text-align:center;
+  line-height:1.4;
+}
+
+.gold-rule{height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-mid),var(--gold-light),var(--gold-mid),var(--gold));opacity:0.8;}
+
+.main{display:grid;grid-template-columns:1fr 260px;gap:0}
+
+.left-col{padding:24px 28px 24px 32px;border-left:1px solid var(--gold-mid);opacity:0.4;}
+
+.section-label{
+  font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.section-label::before{content:'';display:block;width:24px;height:1.5px;background:var(--gold);}
+
+.vision-text{
+  font-family:'Frank Ruhl Libre',serif;
+  font-size:15px;line-height:1.8;color:var(--text2);
+  margin-bottom:24px;border-right:3px solid var(--gold-mid);padding-right:14px;
+  background:linear-gradient(to left,rgba(184,149,42,0.04),transparent);
+}
+
+.section-block{margin-bottom:22px}
+
+h3{font-size:13px;font-weight:700;color:var(--dark2);margin-bottom:10px;font-family:'Heebo',sans-serif;}
+
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;}
+.feature-item{
+  background:var(--cream2);border:1px solid rgba(184,149,42,0.25);
+  border-radius:2px;padding:10px 12px;
+  font-size:12px;color:var(--text2);line-height:1.5;
+  border-right:3px solid var(--gold);
+}
+.feature-item b{display:block;font-size:11px;font-weight:700;color:var(--dark);margin-bottom:2px;}
+
+.principle-list{display:flex;flex-direction:column;gap:6px;}
+.principle-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12.5px;color:var(--text2);line-height:1.5;
+}
+.principle-dot{
+  width:20px;height:20px;background:var(--dark);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.principle-dot span{font-size:8px;color:var(--gold-mid);font-weight:700;}
+
+.stat-highlight{
+  background:var(--dark2);border-radius:4px;padding:16px 18px;margin-bottom:16px;
+}
+.stat-num{font-size:36px;font-weight:900;color:var(--gold);font-family:'Frank Ruhl Libre',serif;line-height:1;}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.7);margin-top:4px;line-height:1.5;}
+
+.result-item{
+  display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;
+  font-size:12px;color:var(--text2);line-height:1.5;
+}
+.result-marker{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0;margin-top:5px;}
+
+.right-col{padding:24px 24px 24px 20px;background:var(--cream2);display:flex;flex-direction:column;gap:0;}
+
+.contact-block{
+  background:var(--dark);border-radius:4px;padding:18px;margin-top:auto;
+}
+.contact-name{
+  font-family:'Frank Ruhl Libre',serif;font-size:16px;color:var(--gold-mid);font-weight:700;margin-bottom:4px;
+}
+.contact-role{font-size:11px;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:12px;}
+.contact-loc{font-size:11px;color:rgba(255,255,255,0.5);margin-top:8px;}
+
+.impl-item{
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;
+  font-size:12px;color:var(--text2);
+}
+.impl-num{
+  width:22px;height:22px;background:var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:var(--dark);flex-shrink:0;
+}
+
+.who-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.who-tag{
+  background:var(--dark3);color:rgba(255,255,255,0.75);
+  font-size:10.5px;padding:5px 10px;border-radius:2px;
+  border:1px solid rgba(184,149,42,0.3);
+}
+
+.recommendation-box{
+  background:white;border:1px solid rgba(184,149,42,0.35);border-radius:4px;
+  padding:14px 16px;border-right:4px solid var(--gold);margin-top:12px;
+}
+.rec-source{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:6px;}
+.rec-text{font-size:11.5px;color:var(--text2);line-height:1.65;}
+.rec-author{font-size:10px;color:var(--text3);margin-top:6px;font-style:italic;}
+
+.footer-bar{
+  background:var(--dark);padding:10px 36px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-legal{font-size:9.5px;color:rgba(255,255,255,0.35);line-height:1.5;}
+.footer-copy{font-size:10px;color:var(--gold);font-weight:500;}
+</style>
+
+<div class="page">
+
+<div class="top-bar">
+  <div>
+    <div class="top-bar-title">כח בראשית</div>
+    <div class="top-bar-sub">מודל אינטגרטיבי להטמעת חוסן במערכות חינוך וקהילה</div>
+  </div>
+  <div class="badge">One Pager<br>לראשי רשויות<br>ומנהלי אגפי חינוך</div>
+</div>
+
+<div class="gold-rule"></div>
+
+<div class="main">
+
+<div class="left-col" style="border-left:1px solid rgba(184,149,42,0.3);opacity:1">
+
+  <div class="section-block">
+    <div class="section-label">חזון</div>
+    <div class="vision-text">
+      בעידן של מתיחות ביטחונית מתמשכת וטראומה קהילתית, מערכת החינוך נדרשת למענה עמוק מהתערבות נקודתית. המודל מציע תפיסה מערכתית חדשנית — תשתית חוסן ו"שפת חוסן" המחברת תלמידים, צוותים, הורים וקהילה.
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-label">מה מייחד את המודל</div>
+    <div class="feature-grid">
+      <div class="feature-item"><b>Bounce Forward</b>צמיחה והתפתחות מתוך משבר — לא רק חזרה לשגרה</div>
+      <div class="feature-item"><b>חוסן כולל</b>אישי + קהילתי + מערכתי באינטגרציה מלאה</div>
+      <div class="feature-item"><b>יישומי בפועל</b>הופעל במערכות חינוך בחירום ושגרה</div>
+      <div class="feature-item"><b>ייחוד ישראלי</b>מותאם למציאות רשויות תחת איום מתמשך</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-label">עקרונות ליבה</div>
+    <div class="principle-list">
+      <div class="principle-item"><div class="principle-dot"><span>1</span></div><span>בניית רשתות תמיכה קהילתיות בבתי הספר</span></div>
+      <div class="principle-item"><div class="principle-dot"><span>2</span></div><span>שילוב מודל קליני לקבוצות אקוטיות באוכלוסיה</span></div>
+      <div class="principle-item"><div class="principle-dot"><span>3</span></div><span>יצירת שפה רגשית-מערכתית אחידה</span></div>
+      <div class="principle-item"><div class="principle-dot"><span>4</span></div><span>חיבור תלמיד–מורה–הורה–קהילה</span></div>
+      <div class="principle-item"><div class="principle-dot"><span>5</span></div><span>פיתוח הנהגה חינוכית מחזקת ומכילה</span></div>
+      <div class="principle-item"><div class="principle-dot"><span>6</span></div><span>הטמעת מנגנוני חוסן ארוכי טווח</span></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-label">הישגים מהשטח</div>
+    <div class="stat-highlight">
+      <div class="stat-num">0</div>
+      <div class="stat-label">פניות של תלמידות נפגעות חרדה במהלך המבצע האחרון — לאחר שנה וחצי של ליווי והטמעה בבית הספר</div>
+    </div>
+    <div class="result-item"><div class="result-marker"></div><span>יושם במספר בתי ספר באשקלון בתקופת מלחמה וחירום</span></div>
+    <div class="result-item"><div class="result-marker"></div><span>הוצג בכנס אקדמי-מחקרי בתחום הקרימינולוגיה והחוסן</span></div>
+    <div class="result-item"><div class="result-marker"></div><span>הוזכר בזכייה בפרס חינוך מחוזי בהובלת אקלים חינוכי מיטבי</span></div>
+    <div class="result-item"><div class="result-marker"></div><span>שיתופי פעולה עם מינהל החינוך וגורמי מקצוע</span></div>
+    <div class="result-item"><div class="result-marker"></div><span>עשרות מכתבי הערכה ממנהלים, יועצות וצוותים חינוכיים</span></div>
+
+    <div class="section-label" style="margin-top:16px">עדות מהשטח — אולפנת צביה אשקלון</div>
+    <div class="recommendation-box">
+      <div class="rec-source">מכתב הערכה רשמי | כ"ה שבט תשפ"ה</div>
+      <div class="rec-text">
+        "הפעילויות המגוונות שהובלתם העניקו מענה רגשי וחוסן נפשי לכלל השותפים — צוות, הורים ותלמידות. סדנאות 'הגל שלי', ערבי אמהות ואבות ובנות, ומפגשים לתלמידות יצרו מעטפת תומכת ומעצימה. אנו רואים תלמידות מחוזקות יותר, צוות מגובש ומועצם, והורים שחווים קשר עמוק ומשמעותי יותר עם בנותיהם."
+      </div>
+      <div class="rec-author">ינון בן דוד, ראש האולפנה וצוות הניהול</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="right-col">
+
+  <div class="section-block">
+    <div class="section-label">למי מתאים</div>
+    <div class="who-tags">
+      <div class="who-tag">רשויות מקומיות</div>
+      <div class="who-tag">אגפי חינוך ורווחה</div>
+      <div class="who-tag">בתי ספר יסודיים</div>
+      <div class="who-tag">בתי ספר על-יסודיים</div>
+      <div class="who-tag">מרכזי חוסן וקהילה</div>
+      <div class="who-tag">תוכניות לאומיות</div>
+    </div>
+  </div>
+
+  <div class="section-block" style="margin-top:20px">
+    <div class="section-label">אפשרויות יישום</div>
+    <div class="impl-item"><div class="impl-num">א</div><span>הכשרות לצוותי חינוך והנהלות</span></div>
+    <div class="impl-item"><div class="impl-num">ב</div><span>בניית תוכנית חוסן רשותית</span></div>
+    <div class="impl-item"><div class="impl-num">ג</div><span>ליווי בתי ספר בתהליכי הטמעה</span></div>
+    <div class="impl-item"><div class="impl-num">ד</div><span>בניית מדדי הערכה ומדידה</span></div>
+  </div>
+
+  <div class="section-block" style="margin-top:16px">
+    <div class="section-label">אינטגרציה</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="background:var(--dark2);border-radius:3px;padding:10px;text-align:center;">
+        <div style="font-size:10px;font-weight:700;color:var(--gold-mid);margin-bottom:2px;">חינוך</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.5);">תוכן ורצף לימודי</div>
+      </div>
+      <div style="background:var(--dark2);border-radius:3px;padding:10px;text-align:center;">
+        <div style="font-size:10px;font-weight:700;color:var(--gold-mid);margin-bottom:2px;">רווחה</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.5);">מענה קליני וחברתי</div>
+      </div>
+      <div style="background:var(--dark2);border-radius:3px;padding:10px;text-align:center;">
+        <div style="font-size:10px;font-weight:700;color:var(--gold-mid);margin-bottom:2px;">קהילה</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.5);">רשתות ותמיכה</div>
+      </div>
+      <div style="background:var(--dark2);border-radius:3px;padding:10px;text-align:center;">
+        <div style="font-size:10px;font-weight:700;color:var(--gold-mid);margin-bottom:2px;">בריאות נפש</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.5);">מניעה וחוסן</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex:1"></div>
+
+  <div class="contact-block">
+    <div class="contact-name">ליאה אסתר תורג׳מן</div>
+    <div class="contact-role">מפתחת המודל האינטגרטיבי<br>להטמעת חוסן במערכות חינוך וקהילה</div>
+    <div style="height:1px;background:rgba(184,149,42,0.3);margin:10px 0;"></div>
+    <div class="contact-loc">אשקלון, ישראל</div>
+  </div>
+
+</div>
+</div>
+
+<div class="gold-rule"></div>
+
+<div class="footer-bar">
+  <div class="footer-legal">© כל הזכויות שמורות לליאה אסתר תורג׳מן | המודל, התפיסה, המתודולוגיה והתכנים מוגנים בזכויות יוצרים | אין להעתיק, לשכפל או לעשות שימוש ללא אישור מראש ובכתב</div>
+  <div class="footer-copy">כח בראשית ©</div>
+</div>
+
+</div>
